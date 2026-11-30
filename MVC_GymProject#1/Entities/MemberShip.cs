@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations.Schema;
+﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace MVC_GymProject_1.Entities
 {
@@ -8,8 +9,10 @@ namespace MVC_GymProject_1.Entities
 		public DateTime EndDate { get; set; }
 
 		public Members Member { get; set; } = null!;
+		[Key]
 		public int MemberId { get; set; }
 		public Plans Plan { get; set; } = null!;
+		[Key]
 		public int PlanId { get; set; }
 
 		[NotMapped]

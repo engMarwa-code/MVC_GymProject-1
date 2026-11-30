@@ -9,7 +9,7 @@ namespace MVC_GymProject_1.Context
 	{
 		protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
 		{
-			optionsBuilder.UseSqlServer("Data Source=(localdb)\\MSSQLLocalDB7;DataBase=GYMDB;Trusted_Connection=True;TrustServerCertificate=True");
+			optionsBuilder.UseSqlServer("Data Source=(localdb)\\MSSQLLocalDB;DataBase=GYMDB;Trusted_Connection=True;TrustServerCertificate=True");
 		}
 
 		protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -17,10 +17,10 @@ namespace MVC_GymProject_1.Context
 			modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
 		}
 
-		DbSet<Members> Members { get; set; }
-		DbSet<Trainers> Trainers { get; set; }
-		DbSet<Plans> Plans { get; set; }
-		DbSet<Sessions> Sessions { get; set; }
-		DbSet<MemberShip> MembersAtPlans { get; set; }
+		public DbSet<Members> Members { get; set; }
+		public DbSet<Trainers> Trainers { get; set; }
+		public DbSet<Plans> Plans { get; set; }
+		public DbSet<Sessions> Sessions { get; set; }
+		public DbSet<MemberShip> MembersShips { get; set; }
 	}
 }
