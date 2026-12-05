@@ -1,0 +1,54 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>MVC_GymProject_1</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Views\MemberShips\CreateMemberShipViewModel.cs" />
+    <Compile Remove="Views\MemberShips\MemberSelectListViewModel.cs" />
+    <Compile Remove="Views\MemberShips\MembershipViewModel.cs" />
+    <Compile Remove="Views\MemberShips\PlanSelectListViewModel.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Remove="Views\Member\Create.cshtml" />
+    <Content Remove="Views\Member\Delete.cshtml" />
+    <Content Remove="Views\Member\Details.cshtml" />
+    <Content Remove="Views\Member\Edit.cshtml" />
+    <Content Remove="Views\Member\Index.cshtml" />
+    <Content Remove="Views\Trainer\Create.cshtml" />
+    <Content Remove="Views\Trainer\Delete.cshtml" />
+    <Content Remove="Views\Trainer\Details.cshtml" />
+    <Content Remove="Views\Trainer\Edit.cshtml" />
+    <Content Remove="Views\Trainer\Index.cshtml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="Views\MemberShips\MemberSelectListViewModel.cs" />
+    <None Include="Views\MemberShips\MembershipViewModel.cs" />
+    <None Include="Views\MemberShips\PlanSelectListViewModel.cs" />
+    <None Include="Views\Member\Create.cshtml" />
+    <None Include="Views\Member\Delete.cshtml" />
+    <None Include="Views\Member\Details.cshtml" />
+    <None Include="Views\Member\Edit.cshtml" />
+    <None Include="Views\Member\Index.cshtml" />
+    <None Include="Views\Trainer\Create.cshtml" />
+    <None Include="Views\Trainer\Delete.cshtml" />
+    <None Include="Views\Trainer\Details.cshtml" />
+    <None Include="Views\Trainer\Edit.cshtml" />
+    <None Include="Views\Trainer\Index.cshtml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="9.0.23" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="9.0.23">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+</Project>

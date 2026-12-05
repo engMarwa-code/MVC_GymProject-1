@@ -1,8 +1,9 @@
-﻿ /* =========================================================
+﻿/* =========================================================
    Route · Gym Management — design system
    White surfaces, navy titles with a short underline,
    light callouts with a navy left bar, dark navy panels.
    ========================================================= */
+
 :root {
     --route-navy: #1e3a6b;
     --route-navy-700: #2a4c86;

@@ -7,9 +7,13 @@ namespace MVC_GymProject_1.Context
 
 	public class GYMDBContext:DbContext
 	{
+		public GYMDBContext(DbContextOptions<GYMDBContext> options):base(options)
+		{
+
+		}
 		protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
 		{
-			optionsBuilder.UseSqlServer("Data Source=(localdb)\\MSSQLLocalDB;DataBase=GYMDB;Trusted_Connection=True;TrustServerCertificate=True");
+			//optionsBuilder.UseSqlServer("Data Source=(localdb)\\MSSQLLocalDB;DataBase=GYMDB;Trusted_Connection=True;TrustServerCertificate=True");
 		}
 
 		protected override void OnModelCreating(ModelBuilder modelBuilder)

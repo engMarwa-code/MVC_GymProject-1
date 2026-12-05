@@ -1,3 +1,8 @@
+using Microsoft.EntityFrameworkCore;
+using MVC_GymProject_1.Context;
+using MVC_GymProject_1.Repositories.Classes;
+using MVC_GymProject_1.Repositories.Interfaces;
+
 namespace MVC_GymProject_1
 {
 	public class Program
@@ -5,6 +10,17 @@ namespace MVC_GymProject_1
 		public static void Main(string[] args)
 		{
 			var builder = WebApplication.CreateBuilder(args);
+
+			#region Services
+
+			builder.Services.AddDbContext<GYMDBContext>(optionsAction =>
+			{
+				optionsAction.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
+			});
+
+			builder.Services.AddScoped<IPlanRepository, PlanRepository>();
+			builder.Services.AddScoped<IMemberShipRepository, MemberShipRepository>();
+			#endregion
 
 			// Add services to the container.
 			builder.Services.AddControllersWithViews();
