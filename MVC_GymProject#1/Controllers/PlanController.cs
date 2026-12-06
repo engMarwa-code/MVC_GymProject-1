@@ -2,6 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using MVC_GymProject_1.Context;
 using MVC_GymProject_1.Repositories.Interfaces;
+using MVC_GymProject_1.Services.Interfaces;
 using MVC_GymProject_1.ViewModels;
 
 namespace MVC_GymProject_1.Controllers
@@ -10,12 +11,12 @@ namespace MVC_GymProject_1.Controllers
 	{
 		//private GYMDBContext dbContext = new();
 
-		private readonly IPlanRepository _planRepository;
+		private readonly IPlanService _planService;
 		private readonly IMemberShipRepository _memberShipRepository;
 
-		public PlansController(IPlanRepository planRepository, IMemberShipRepository memberShipRepository)
+		public PlansController(IPlanService planService, IMemberShipRepository memberShipRepository)
 		{
-			_planRepository = planRepository;
+			_planService = planService;
 			_memberShipRepository = memberShipRepository;
 		}
 
@@ -25,27 +26,14 @@ namespace MVC_GymProject_1.Controllers
 		[HttpGet]
 		public async Task<IActionResult> Edit(int id,CancellationToken ct)
 		{
-			var plan = await _planRepository.GetPlansByIDAsync(id, ct);
+			var viewModel = await _planService.GetPlansToUpdateAsync(id, ct);
 
-			if(plan is null || !plan.IsActive)
+			if(viewModel is null )
 			{
 				TempData["ErrorMessage"] = "Plan not found or is inactive.";
 				return RedirectToAction(nameof(Index));
 			}
 
-			var HasCurrentMemberShipsAsync=await _memberShipRepository.AnyAsync(m=>m.PlanId == id && m.EndDate > DateTime.UtcNow,ct);
-			if(HasCurrentMemberShipsAsync)
-			{
-				TempData["ErrorMessage"] = "Cannot edit plan with active memberships.";
-				return RedirectToAction(nameof(Index));
-			}
-
-			var viewModel = new UpdatePlanViewModel();
-			{ viewModel.PlanName = plan.Name;
-				viewModel.Description = plan.Description;
-				viewModel.DurationDays = plan.DurationDates;
-				viewModel.Price = plan.Price;
-			 };
 			return View(viewModel);
 		}
 		#endregion
@@ -56,27 +44,10 @@ namespace MVC_GymProject_1.Controllers
 		public async Task<IActionResult> Edit([FromRoute]int id, UpdatePlanViewModel updatePlan, CancellationToken ct)
 		{
 			if (!ModelState.IsValid)
-			{
 				return View(updatePlan);
-			}
-			var plan = await _planRepository.GetPlansByIDAsync(id, ct);
-			if (plan is null || !plan.IsActive)
-			{
-				TempData["ErrorMessage"] = "Plan not found or is inactive.";
-				return RedirectToAction(nameof(Index));
-			}
-			var hasCurrentMemberships = await _memberShipRepository.AnyAsync(m => m.PlanId == id && m.EndDate > DateTime.UtcNow, ct);
-			if (hasCurrentMemberships)
-			{
-				TempData["ErrorMessage"] = "Cannot edit plan with active memberships.";
-				return RedirectToAction(nameof(Index));
-			}
-			plan.Description = updatePlan.Description;
-			plan.DurationDates = updatePlan.DurationDays;
-			plan.Price = updatePlan.Price;
-
-			var result = await _planRepository.UpdatePlansAsync(ct);
-			if(result > 0)
+			
+			var result = await _planService.UpdatePlansAsync(id, updatePlan, ct);
+			if(result)
 			{
 				TempData["SuccessMessage"] = "Plan updated successfully.";
 				return RedirectToAction(nameof(Index));
@@ -92,19 +63,24 @@ namespace MVC_GymProject_1.Controllers
 
 		#endregion
 
+		public async Task<IActionResult> ToggleStatus(int planID, CancellationToken ct)
+		{
+			var result = await _planService.ToggleActivationAsync (planID, ct);
+			if (result)
+			{
+				TempData["SuccessMessage"] = "Plan status updated successfully.";
+				
+			}
+			else
+			{
+				TempData["ErrorMessage"] = "Failed to update plan status.";
+			}
+			return RedirectToAction(nameof(Index));
+
+		}
 		public async Task<IActionResult> Index()
 		{
-			var plans = await _planRepository.GetAllPlansAsync();
-
-			var planViewModels=plans.Select(p=>new PlanViewModel
-			{	
-				Description=p.Description,
-				ID=p.ID,
-				DurationDates=p.DurationDates,
-				Name=p.Name,
-				Price = p.Price,
-				IsActive=p.IsActive
-			});
+			var planViewModels = await _planService.GetAllPlansAsync();
 
 			return View(planViewModels);
 		}

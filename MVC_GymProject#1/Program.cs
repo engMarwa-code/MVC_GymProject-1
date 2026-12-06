@@ -2,6 +2,8 @@ using Microsoft.EntityFrameworkCore;
 using MVC_GymProject_1.Context;
 using MVC_GymProject_1.Repositories.Classes;
 using MVC_GymProject_1.Repositories.Interfaces;
+using MVC_GymProject_1.Services.Classes;
+using MVC_GymProject_1.Services.Interfaces;
 
 namespace MVC_GymProject_1
 {
@@ -20,7 +22,9 @@ namespace MVC_GymProject_1
 
 			builder.Services.AddScoped<IPlanRepository, PlanRepository>();
 			builder.Services.AddScoped<IMemberShipRepository, MemberShipRepository>();
+			builder.Services.AddScoped<IPlanService, PlanService>();
 			#endregion
+
 
 			// Add services to the container.
 			builder.Services.AddControllersWithViews();
